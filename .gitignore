@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.uv-cache/
+.python-version
+uv.lock
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
