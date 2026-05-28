@@ -36,25 +36,40 @@ Token resolution order at runtime:
 
 Org-permission endpoints additionally need `admin:org` scope.
 
-## Install
+## Install (Claude Code)
+
+One command — `uvx` fetches the latest commit from GitHub on every launch:
 
 ```bash
-cd ~/src/copilot-cloud-agent-mcp
-uv sync
-```
-
-## Register with Claude Code
-
-```bash
-claude mcp add copilot-cloud-agent -- \
-  uv run --directory /home/francis-v/src/copilot-cloud-agent-mcp \
-  python -m copilot_cloud_agent_mcp
+claude mcp add copilot-cloud-agent --scope user -- \
+  uvx --from git+https://github.com/fvegiard/copilot-cloud-agent-mcp.git \
+  copilot-cloud-agent-mcp
 ```
 
 Verify:
 
 ```bash
 claude mcp list | grep copilot-cloud-agent
+# → copilot-cloud-agent: uvx --from git+… - ✓ Connected
+```
+
+## Install (Claude Desktop, Cursor, etc.)
+
+Add to your client's `mcpServers` config:
+
+```json
+{
+  "mcpServers": {
+    "copilot-cloud-agent": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/fvegiard/copilot-cloud-agent-mcp.git",
+        "copilot-cloud-agent-mcp"
+      ]
+    }
+  }
+}
 ```
 
 ## Quick example
